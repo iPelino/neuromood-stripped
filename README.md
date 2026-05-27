@@ -1,35 +1,25 @@
-# 🧠 NeuroMood
+# NeuroMood
 
-> A beautifully designed, AI-powered mental wellness web app that helps users track moods, identify emotional patterns, and chat with an empathetic AI companion — all from the browser, with zero installation.
+A beautifully designed, AI-powered mental wellness web app that helps users track moods, identify emotional patterns, and chat with an empathetic AI companion — all from the browser, with zero installation.
 
-![NeuroMood Dashboard](https://img.shields.io/badge/status-active-brightgreen?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square) ![HTML](https://img.shields.io/badge/built%20with-HTML%20%2F%20CSS%20%2F%20JS-orange?style=flat-square)
+![Status](https://img.shields.io/badge/status-active-brightgreen?style=flat-square) ![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square) ![Built with](https://img.shields.io/badge/built%20with-HTML%20%2F%20CSS%20%2F%20JS-orange?style=flat-square)
 
 ---
 
-## ✨ Features
+## Features
 
 | Feature | Description |
 |---|---|
-| 📊 **Dashboard** | Mood overview, streaks, weekly trend charts, and AI-generated wellness insights |
-| 📝 **Mood Logger** | Log your mood with emoji pickers, intensity sliders, and optional journal notes |
-| 🧩 **AI Insights** | Personalised pattern analysis and evidence-based wellness recommendations |
-| 📅 **Mood History** | Filterable, searchable calendar view of all past mood entries |
-| ⚙️ **Settings** | Notification preferences, theme, account management, and privacy controls |
-| 🤖 **NeuroBot** | Floating AI chatbot (powered by Llama 3.3 70B via Groq) for real-time emotional support |
+| **Dashboard** | Mood overview, streaks, weekly trend charts, and AI-generated wellness insights |
+| **Mood Logger** | Log your mood with emoji pickers, intensity sliders, and optional journal notes |
+| **AI Insights** | Personalised pattern analysis and evidence-based wellness recommendations |
+| **Mood History** | Filterable, searchable calendar view of all past mood entries |
+| **Settings** | Notification preferences, theme, account management, and privacy controls |
+| **NeuroBot** | Floating AI chatbot (powered by Llama 3.3 70B via Groq) for real-time emotional support |
 
 ---
 
-## 🖼️ Screenshots
-
-| Sign In | Dashboard | Mood Logger |
-|:---:|:---:|:---:|
-| ![sign in](assets/screenshots/sign_in.png) | ![dashboard](assets/screenshots/dashboard.png) | ![log mood](assets/screenshots/log_mood.png) |
-
-> Screenshots coming soon — run the app locally and open each page to preview.
-
----
-
-## 🗂️ Project Structure
+## Project Structure
 
 ```
 neuro_mood/
@@ -46,11 +36,11 @@ neuro_mood/
 └── README.md
 ```
 
-All pages are **self-contained HTML files** — no build step, no framework, no Node.js required.
+All pages are self-contained HTML files — no build step, no framework, no Node.js required.
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### 1. Clone the repo
 
@@ -61,17 +51,17 @@ cd neuro_mood
 
 ### 2. Get a free Groq API key
 
-1. Sign up at [console.groq.com](https://console.groq.com) — it's free, no credit card required.
+1. Sign up at [console.groq.com](https://console.groq.com) — free, no credit card required.
 2. Go to **API Keys** and create a new key.
 3. Open `chatbot.js` and paste your key at line 16:
 
 ```js
-const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE'; // ← replace this
+const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE'; // replace this
 ```
 
 ### 3. Open in your browser
 
-No server needed — just open any HTML file directly:
+No server needed — open any HTML file directly:
 
 ```bash
 open dashboard.html        # macOS
@@ -83,29 +73,30 @@ Or use the **Live Server** extension in VS Code for hot-reload during developmen
 
 ---
 
-## 🤖 NeuroBot — AI Chatbot
+## NeuroBot — AI Chatbot
 
-NeuroBot is an empathetic wellness companion powered by **Llama 3.3 70B** (via the [Groq API](https://console.groq.com)).
+NeuroBot is an empathetic wellness companion powered by **Llama 3.3 70B** via the [Groq API](https://console.groq.com).
 
-**Why Groq instead of Gemini?**  
-The Google Gemini free tier is unavailable in the EEA / UK / Switzerland due to regional restrictions. Groq's free tier has no such restriction and is faster.
+**Why Groq instead of Gemini?**
+The Google Gemini free tier is unavailable in the EEA, UK, and Switzerland due to regional restrictions. Groq's free tier has no such restriction and is faster.
 
 ### Chatbot capabilities
+
 - Helps users label and understand emotions
 - Suggests evidence-based coping strategies (box breathing, grounding, journaling)
 - Celebrates mood streaks and small wins
 - Maintains multi-turn conversation context within a session
-- Auto-retries on rate-limit errors (3 s backoff)
+- Auto-retries on rate-limit errors with a 3-second backoff
 - Crisis-safe: always redirects self-harm expressions to professional helplines
 
 ### Configuration (`chatbot.js`)
 
 ```js
-const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE';   // your Groq key
+const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE';      // your Groq key
 const GROQ_MODEL   = 'llama-3.3-70b-versatile'; // swap model here if needed
 ```
 
-**Available Groq free-tier models** (as of 2026):
+**Available Groq free-tier models (as of 2026):**
 
 | Model | Context | Notes |
 |---|---|---|
@@ -115,9 +106,9 @@ const GROQ_MODEL   = 'llama-3.3-70b-versatile'; // swap model here if needed
 
 ---
 
-## 🎨 Design System
+## Design System
 
-NeuroMood uses a custom Material-You inspired design system defined in `DESIGN.md`:
+NeuroMood uses a custom Material-You inspired design system defined in `DESIGN.md`.
 
 | Token | Value | Usage |
 |---|---|---|
@@ -131,46 +122,47 @@ NeuroMood uses a custom Material-You inspired design system defined in `DESIGN.m
 
 ---
 
-## 🔒 Security Notes
+## Page Navigation Map
 
-> **⚠️ API Key Warning**  
-> `chatbot.js` is a client-side file. Anyone using your browser's DevTools can read the `GROQ_API_KEY` value.  
-> This is acceptable for personal/demo projects. For production, move the key to a **backend proxy** (e.g. a Cloudflare Worker or Express endpoint) so it is never exposed.
+```
+sign_in.html  ---> dashboard.html
+signup.html   ---> dashboard.html
+                        |
+               +--------+------------------------+
+               |                                 |
+   log_your_mood.html               ai_insights.html
+               |                                 |
+               +--------------+-----------------+
+                              |
+                    mood_history.html
+                              |
+                        settings.html
+```
 
-### What's safe to commit
-- All HTML, CSS, and JS files ✅
-- `DESIGN.md` ✅
-- `chatbot.js` with `YOUR_GROQ_KEY_HERE` placeholder ✅
+All pages include the floating NeuroBot chatbot widget via `chatbot.js` / `chatbot.css`.
+
+---
+
+## Security Notes
+
+> **API Key Warning**
+> `chatbot.js` is a client-side file. Anyone using your browser's DevTools can read the `GROQ_API_KEY` value.
+> This is acceptable for personal or demo projects. For production, move the key to a backend proxy (e.g. a Cloudflare Worker or Express endpoint) so it is never exposed to the client.
+
+### What is safe to commit
+
+- All HTML, CSS, and JS files
+- `DESIGN.md`
+- `chatbot.js` with the `YOUR_GROQ_KEY_HERE` placeholder
 
 ### What NOT to commit
-- Your actual API key ❌
-- Any `.env` files with secrets ❌
+
+- Your actual API key
+- Any `.env` files with secrets
 
 ---
 
-## 📋 Page Navigation Map
-
-```
-sign_in.html  ──► dashboard.html
-signup.html   ──► dashboard.html
-                     │
-              ┌──────┴───────────────────────┐
-              ▼                               ▼
-   log_your_mood.html              ai_insights.html
-              │                               │
-              └──────────┬────────────────────┘
-                         ▼
-                 mood_history.html
-                         │
-                         ▼
-                   settings.html
-```
-
-All pages include the floating **NeuroBot** chatbot widget via `chatbot.js` / `chatbot.css`.
-
----
-
-## 🛣️ Roadmap
+## Roadmap
 
 - [ ] Backend integration (user accounts, persistent mood storage)
 - [ ] Real chart data from stored mood logs (Chart.js wired to backend)
@@ -181,9 +173,9 @@ All pages include the floating **NeuroBot** chatbot widget via `chatbot.js` / `c
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Pull requests are welcome!
+Pull requests are welcome.
 
 1. Fork the repo
 2. Create a feature branch: `git checkout -b feature/my-feature`
@@ -195,13 +187,13 @@ Please keep changes scoped to a single page or component per PR.
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
 
 ---
 
-## 👩‍💻 Author
+## Author
 
-Built by **Pelin** as part of the ALU capstone project.  
-Wellness AI powered by [Groq](https://groq.com) · Design inspired by [Material You](https://m3.material.io).
+Built by Pelin as part of the ALU capstone project.
+Wellness AI powered by [Groq](https://groq.com). Design inspired by [Material You](https://m3.material.io).
