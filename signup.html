@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NeuroMood - Create Account</title>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#dec0b9",
+                    "on-surface": "#241917",
+                    "inverse-primary": "#ffb4a3",
+                    "on-surface-variant": "#57423d",
+                    "background": "#fff8f6",
+                    "surface-container": "#ffe9e5",
+                    "on-secondary": "#ffffff",
+                    "primary-container": "#ec7357",
+                    "primary-fixed-dim": "#ffb4a3",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#241917",
+                    "tertiary-fixed-dim": "#59daca",
+                    "primary": "#a33d26",
+                    "tertiary-fixed": "#78f7e6",
+                    "secondary-fixed-dim": "#b4cad3",
+                    "surface": "#fff8f6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#003630",
+                    "on-secondary-fixed": "#091e25",
+                    "on-primary-container": "#610f00",
+                    "secondary-container": "#cde3ec",
+                    "surface-variant": "#f3ded9",
+                    "primary-fixed": "#ffdad2",
+                    "tertiary": "#006a61",
+                    "text-secondary": "rgba(39, 33, 60, 0.8)",
+                    "on-secondary-container": "#51666e",
+                    "error": "#ba1a1a",
+                    "secondary": "#4d6269",
+                    "on-primary": "#ffffff",
+                    "secondary-fixed": "#d0e6ef",
+                    "text-muted": "rgba(39, 33, 60, 0.6)",
+                    "on-tertiary-fixed": "#00201c",
+                    "surface-dim": "#ead6d1",
+                    "on-error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#364a51",
+                    "on-primary-fixed-variant": "#832611",
+                    "success-growth": "#56876D",
+                    "surface-bright": "#fff8f6",
+                    "on-error": "#ffffff",
+                    "tertiary-container": "#00a99a",
+                    "surface-tint": "#a33d26",
+                    "error-container": "#ffdad6",
+                    "accent-dark": "#27213C",
+                    "on-tertiary-fixed-variant": "#005048",
+                    "text-primary": "#27213C",
+                    "inverse-on-surface": "#ffede9",
+                    "background-main": "#FEFFFE",
+                    "outline": "#8a716c",
+                    "on-primary-fixed": "#3d0600",
+                    "surface-container-high": "#f9e4df",
+                    "inverse-surface": "#3a2e2b",
+                    "surface-container-highest": "#f3ded9",
+                    "border-subtle": "#C0D6DF",
+                    "surface-container-low": "#fff0ed"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "stack-lg": "48px",
+                    "gutter": "24px",
+                    "container-padding-mobile": "16px",
+                    "container-padding-desktop": "32px",
+                    "base": "8px",
+                    "stack-md": "24px"
+            },
+            "fontFamily": {
+                    "body-base": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans", "sans-serif"],
+                    "label-sm": ["Plus Jakarta Sans", "sans-serif"],
+                    "headline-lg": ["Plus Jakarta Sans", "sans-serif"]
+            },
+            "fontSize": {
+                    "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.4", "letterSpacing": "0.01em", "fontWeight": "300"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+    },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .strength-bar { transition: width 0.3s ease; }
+    </style>
+</head>
+<body class="bg-surface min-h-screen flex items-center justify-center p-container-padding-mobile md:p-container-padding-desktop antialiased">
+<!-- Main Container — matches sign_in.html split layout -->
+<main class="w-full max-w-[1024px] bg-background-main rounded-xl shadow-[0_4px_6px_rgba(39,33,60,0.1)] flex overflow-hidden min-h-[600px]">
+    <!-- Left Side: Visual/Brand Context (Hidden on mobile) -->
+    <div class="hidden md:flex w-1/2 relative bg-surface-container-high flex-col items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img alt="Decorative wellness background" class="w-full h-full object-cover opacity-80 mix-blend-multiply" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSa-QBQPbenHfwaD7J9ZguS_rEdZLdfZxPD969xbR352ikPJX4qATflkkFXutc0m49RURgHXeuEJP8lY7HajesZkC0AE75mtYQD4JEVBexkGkxrMQrMwKjin7ir-CseDWGE6-CIoL9FsfRW2vjAaNQhv_eEuv-zq65Ln-jI-q1JSPlYftvcuPwQ0OJD_RQv5k1tY0NbKvMkO7-9nW_KybaEQS3UqIsXmiGgKsqUYkZ_jGQezkSbO3Jb54VDnbtzMCOclDSPs63hNo"/>
+        </div>
+        <div class="relative z-10 p-12 text-center flex flex-col items-center gap-stack-sm">
+            <div class="w-16 h-16 rounded-full bg-surface flex items-center justify-center shadow-lg mb-4">
+                <span class="material-symbols-outlined text-primary-container" style="font-size:32px; font-variation-settings:'FILL' 1;">psychology</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">NeuroMood</h2>
+            <p class="font-body-base text-body-base text-text-secondary max-w-sm mt-2">Start your wellness journey today. Track moods, discover patterns, and grow with AI-powered insights.</p>
+        </div>
+    </div>
+    <!-- Right Side: Sign Up Form -->
+    <div class="w-full md:w-1/2 flex flex-col justify-center p-8 md:p-12 lg:p-16 overflow-y-auto">
+        <!-- Mobile Header -->
+        <div class="md:hidden flex items-center gap-3 mb-stack-md">
+            <div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary-container" style="font-size:24px; font-variation-settings:'FILL' 1;">psychology</span>
+            </div>
+            <h1 class="font-headline-md text-headline-md text-on-surface font-semibold">NeuroMood</h1>
+        </div>
+        <div class="mb-stack-lg">
+            <h2 class="font-headline-lg text-headline-lg text-text-primary mb-2">Create account</h2>
+            <p class="font-body-base text-body-base text-text-muted">Fill in your details to get started.</p>
+        </div>
+        <form action="dashboard.html" class="flex flex-col gap-stack-md" method="GET">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-base">
+                <label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="fullname">Full Name</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-text-muted" style="font-size:20px">person</span>
+                    </div>
+                    <input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="fullname" name="fullname" placeholder="e.g. Alex Johnson" required type="text"/>
+                </div>
+            </div>
+            <!-- Email -->
+            <div class="flex flex-col gap-base">
+                <label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="email">Email Address</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-text-muted" style="font-size:20px">mail</span>
+                    </div>
+                    <input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="email" name="email" placeholder="you@example.com" required type="email"/>
+                </div>
+            </div>
+            <!-- Password -->
+            <div class="flex flex-col gap-base">
+                <label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="password">Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-text-muted" style="font-size:20px">lock</span>
+                    </div>
+                    <input class="w-full pl-12 pr-12 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="password" name="password" placeholder="Min. 8 characters" required type="password"/>
+                    <div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer">
+                        <span class="material-symbols-outlined text-text-muted hover:text-on-surface transition-colors" style="font-size:20px">visibility</span>
+                    </div>
+                </div>
+                <!-- Password Strength -->
+                <div class="flex items-center gap-2 mt-1">
+                    <div class="flex gap-1 flex-1">
+                        <div class="h-1.5 flex-1 rounded-full bg-border-subtle overflow-hidden"><div class="strength-bar bg-primary-container h-full w-full"></div></div>
+                        <div class="h-1.5 flex-1 rounded-full bg-border-subtle overflow-hidden"><div class="strength-bar bg-primary-container h-full w-full"></div></div>
+                        <div class="h-1.5 flex-1 rounded-full bg-border-subtle overflow-hidden"><div class="strength-bar bg-success-growth h-full w-full"></div></div>
+                        <div class="h-1.5 flex-1 rounded-full bg-border-subtle overflow-hidden"><div class="strength-bar bg-success-growth h-full w-full"></div></div>
+                    </div>
+                    <span class="font-label-sm text-[11px] text-success-growth font-medium">Strong</span>
+                </div>
+            </div>
+            <!-- Confirm Password -->
+            <div class="flex flex-col gap-base">
+                <label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="confirm-password">Confirm Password</label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                        <span class="material-symbols-outlined text-text-muted" style="font-size:20px">lock</span>
+                    </div>
+                    <input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required type="password"/>
+                </div>
+            </div>
+            <!-- Terms -->
+            <label class="flex items-start gap-3 cursor-pointer mt-2">
+                <input class="w-4 h-4 mt-0.5 rounded border-border-subtle text-primary-container focus:ring-primary-container shrink-0" type="checkbox" required/>
+                <span class="font-label-sm text-label-sm text-text-secondary">
+                    I agree to the <a class="text-primary-container font-medium hover:underline" href="#">Terms of Service</a> and <a class="text-primary-container font-medium hover:underline" href="#">Privacy Policy</a>
+                </span>
+            </label>
+            <!-- Primary CTA -->
+            <button class="mt-stack-sm w-full py-4 rounded-full bg-primary-container text-on-primary-container font-body-base text-body-base font-medium shadow-sm hover:brightness-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2" type="submit">
+                Create Account
+                <span class="material-symbols-outlined" style="font-size:20px">arrow_forward</span>
+            </button>
+        </form>
+        <!-- Divider -->
+        <div class="flex items-center gap-4 my-stack-md">
+            <div class="flex-1 h-px bg-border-subtle"></div>
+            <span class="font-label-sm text-label-sm text-text-muted">OR</span>
+            <div class="flex-1 h-px bg-border-subtle"></div>
+        </div>
+        <!-- Google Sign Up -->
+        <button class="w-full py-3 rounded-full border border-border-subtle bg-surface-container-lowest font-body-base text-body-base text-on-surface font-medium hover:bg-surface-container-low active:scale-[0.98] transition-all flex justify-center items-center gap-3 shadow-sm">
+            <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+            Continue with Google
+        </button>
+        <!-- Toggle to Sign In -->
+        <div class="mt-stack-lg text-center">
+            <p class="font-body-base text-body-base text-text-muted">
+                Already have an account?
+                <a class="text-primary-container font-medium hover:underline ml-1" href="sign_in.html">Sign In</a>
+            </p>
+        </div>
+    </div>
+</main>
+</body></html>
