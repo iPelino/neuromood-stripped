@@ -9,7 +9,7 @@ A beautifully designed, AI-powered mental wellness web app that helps users trac
 ## Features
 
 | Feature | Description |
-|---|---|
+| --- | --- |
 | **Dashboard** | Mood overview, streaks, weekly trend charts, and AI-generated wellness insights |
 | **Mood Logger** | Log your mood with emoji pickers, intensity sliders, and optional journal notes |
 | **AI Insights** | Personalised pattern analysis and evidence-based wellness recommendations |
@@ -21,22 +21,29 @@ A beautifully designed, AI-powered mental wellness web app that helps users trac
 
 ## Project Structure
 
-```
+```text
 neuro_mood/
-├── sign_in.html          # Login page
-├── signup.html           # Registration page
-├── dashboard.html        # Main dashboard with charts & insights
-├── log_your_mood.html    # Mood entry form
-├── ai_insights.html      # AI-generated patterns & recommendations
-├── mood_history.html     # Historical mood calendar & list view
-├── settings.html         # User preferences & account settings
-├── chatbot.js            # Floating NeuroBot AI chatbot widget
-├── chatbot.css           # Chatbot widget styles
-├── DESIGN.md             # Design system tokens (colors, typography, spacing)
+├── index.html            # Root entrypoint that redirects to pages/sign-in.html
+├── pages/
+│   ├── sign-in.html      # Login page
+│   ├── sign-up.html      # Registration page
+│   ├── dashboard.html    # Main dashboard with charts & insights
+│   ├── log-mood.html
+│   ├── insights.html
+│   ├── history.html
+│   └── settings.html
+├── assets/
+│   ├── css/
+│   │   └── chatbot.css   # Chatbot widget styles
+│   └── js/
+│       └── chatbot.js    # Floating NeuroBot AI chatbot widget
+├── docs/
+│   ├── DESIGN.md         # Design system tokens (colors, typography, spacing)
+│   └── design-system/
 └── README.md
 ```
 
-All pages are self-contained HTML files — no build step, no framework, no Node.js required.
+All pages are still plain static HTML files — no build step, no framework, no Node.js required.
 
 ---
 
@@ -53,7 +60,7 @@ cd neuro_mood
 
 1. Sign up at [console.groq.com](https://console.groq.com) — free, no credit card required.
 2. Go to **API Keys** and create a new key.
-3. Open `chatbot.js` and paste your key at line 16:
+3. Open `assets/js/chatbot.js` and paste your key near the top:
 
 ```js
 const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE'; // replace this
@@ -61,12 +68,12 @@ const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE'; // replace this
 
 ### 3. Open in your browser
 
-No server needed — open any HTML file directly:
+No server needed — open the entrypoint directly:
 
 ```bash
-open dashboard.html        # macOS
-start dashboard.html       # Windows
-xdg-open dashboard.html   # Linux
+open index.html      # macOS
+start index.html     # Windows
+xdg-open index.html  # Linux
 ```
 
 Or use the **Live Server** extension in VS Code for hot-reload during development.
@@ -89,7 +96,7 @@ The Google Gemini free tier is unavailable in the EEA, UK, and Switzerland due t
 - Auto-retries on rate-limit errors with a 3-second backoff
 - Crisis-safe: always redirects self-harm expressions to professional helplines
 
-### Configuration (`chatbot.js`)
+### Configuration (`assets/js/chatbot.js`)
 
 ```js
 const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE';      // your Groq key
@@ -99,7 +106,7 @@ const GROQ_MODEL   = 'llama-3.3-70b-versatile'; // swap model here if needed
 **Available Groq free-tier models (as of 2026):**
 
 | Model | Context | Notes |
-|---|---|---|
+| --- | --- | --- |
 | `llama-3.3-70b-versatile` | 128 k | Best quality (default) |
 | `llama3-8b-8192` | 8 k | Fastest, lightest |
 | `mixtral-8x7b-32768` | 32 k | Good for longer context |
@@ -108,10 +115,10 @@ const GROQ_MODEL   = 'llama-3.3-70b-versatile'; // swap model here if needed
 
 ## Design System
 
-NeuroMood uses a custom Material-You inspired design system defined in `DESIGN.md`.
+NeuroMood uses a custom Material-You inspired design system defined in `docs/DESIGN.md`.
 
 | Token | Value | Usage |
-|---|---|---|
+| --- | --- | --- |
 | `--primary` | `#EC7357` (coral) | CTAs, active states, chatbot header |
 | `--accent-dark` | `#27213C` (deep purple) | Headings, primary text |
 | `--success-growth` | `#56876D` (muted green) | Positive trends, AI insight accents |
@@ -124,36 +131,36 @@ NeuroMood uses a custom Material-You inspired design system defined in `DESIGN.m
 
 ## Page Navigation Map
 
-```
-sign_in.html  ---> dashboard.html
-signup.html   ---> dashboard.html
+```text
+pages/sign-in.html  ---> pages/dashboard.html
+pages/sign-up.html  ---> pages/dashboard.html
                         |
                +--------+------------------------+
                |                                 |
-   log_your_mood.html               ai_insights.html
+ pages/log-mood.html            pages/insights.html
                |                                 |
                +--------------+-----------------+
                               |
-                    mood_history.html
+                                                  pages/history.html
                               |
-                        settings.html
+                                                       pages/settings.html
 ```
 
-All pages include the floating NeuroBot chatbot widget via `chatbot.js` / `chatbot.css`.
+The chatbot-enabled pages include the floating NeuroBot widget via `assets/js/chatbot.js` and `assets/css/chatbot.css`.
 
 ---
 
 ## Security Notes
 
 > **API Key Warning**
-> `chatbot.js` is a client-side file. Anyone using your browser's DevTools can read the `GROQ_API_KEY` value.
+> `assets/js/chatbot.js` is a client-side file. Anyone using your browser's DevTools can read the `GROQ_API_KEY` value.
 > This is acceptable for personal or demo projects. For production, move the key to a backend proxy (e.g. a Cloudflare Worker or Express endpoint) so it is never exposed to the client.
 
 ### What is safe to commit
 
 - All HTML, CSS, and JS files
-- `DESIGN.md`
-- `chatbot.js` with the `YOUR_GROQ_KEY_HERE` placeholder
+- `docs/DESIGN.md`
+- `assets/js/chatbot.js` with the `YOUR_GROQ_KEY_HERE` placeholder
 
 ### What NOT to commit
 
