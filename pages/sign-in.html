@@ -4,6 +4,9 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>NeuroMood - Login</title>
+<!-- Database and Auth modules -->
+<script src="../assets/js/db.js" defer></script>
+<script src="../assets/js/auth-context.js" defer></script>
 <!-- Google Fonts: Plus Jakarta Sans -->
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
@@ -175,15 +178,15 @@
 <h2 class="font-headline-lg text-headline-lg text-text-primary mb-2">Welcome back</h2>
 <p class="font-body-base text-body-base text-text-muted">Please enter your details to access your account.</p>
 </div>
-<form action="dashboard.html" class="flex flex-col gap-stack-md" method="GET">
-<!-- Email Field -->
+<form id="login-form" class="flex flex-col gap-stack-md">
+<!-- Username Field -->
 <div class="flex flex-col gap-base">
-<label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="email">Email Address</label>
+<label class="font-label-sm text-label-sm text-on-surface-variant font-medium ml-1" for="username">Username</label>
 <div class="relative">
 <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
-<span class="material-symbols-outlined text-text-muted" style="font-size: 20px;">mail</span>
+<span class="material-symbols-outlined text-text-muted" style="font-size: 20px;">person</span>
 </div>
-<input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="email" name="email" placeholder="Enter your email" required="" type="email"/>
+<input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="username" name="username" placeholder="Enter your username" required="" type="text"/>
 </div>
 </div>
 <!-- Password Field -->
@@ -194,23 +197,24 @@
 <span class="material-symbols-outlined text-text-muted" style="font-size: 20px;">lock</span>
 </div>
 <input class="w-full pl-12 pr-4 py-3 rounded-DEFAULT border border-border-subtle bg-surface-bright font-body-base text-body-base text-on-surface placeholder-text-muted focus:outline-none focus:ring-2 focus:ring-primary-container focus:border-transparent transition-all" id="password" name="password" placeholder="Enter your password" required="" type="password"/>
-<div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer">
+<div class="absolute inset-y-0 right-0 pr-4 flex items-center cursor-pointer toggle-password" style="cursor: pointer;">
 <span class="material-symbols-outlined text-text-muted hover:text-on-surface transition-colors" style="font-size: 20px;">visibility</span>
 </div>
 </div>
 </div>
+<!-- Error Message -->
+<div id="error-message" class="hidden p-3 rounded-DEFAULT bg-error-container text-on-error-container font-body-base text-body-base"></div>
 <!-- Utilities -->
 <div class="flex items-center justify-between mt-2">
 <label class="flex items-center gap-2 cursor-pointer">
-<input class="w-4 h-4 rounded border-border-subtle text-primary-container focus:ring-primary-container" type="checkbox"/>
+<input class="w-4 h-4 rounded border-border-subtle text-primary-container focus:ring-primary-container" id="remember-me" type="checkbox"/>
 <span class="font-label-sm text-label-sm text-text-secondary">Remember me</span>
 </label>
-<a class="font-label-sm text-label-sm text-primary-container font-medium hover:underline" href="#">Forgot password?</a>
 </div>
 <!-- Primary CTA -->
-<button class="mt-stack-sm w-full py-4 rounded-full bg-primary-container text-on-primary-container font-body-base text-body-base font-medium shadow-sm hover:brightness-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2" type="submit">
-                    Log In
-                    <span class="material-symbols-outlined" style="font-size: 20px;">arrow_forward</span>
+<button class="mt-stack-sm w-full py-4 rounded-full bg-primary-container text-on-primary-container font-body-base text-body-base font-medium shadow-sm hover:brightness-90 active:scale-[0.98] transition-all flex justify-center items-center gap-2" id="login-btn" type="submit">
+                    <span id="btn-text">Log In</span>
+                    <span class="material-symbols-outlined" id="btn-icon" style="font-size: 20px;">arrow_forward</span>
 </button>
 </form>
 <!-- Toggle to Signup -->
@@ -222,4 +226,102 @@
 </div>
 </div>
 </main>
+<!-- Login Handler Script -->
+<script>
+  (async function () {
+    'use strict';
+
+    // Wait for modules to load
+    const maxWait = 10000; // 10 seconds
+    const startTime = Date.now();
+    
+    while (
+      (!globalThis.NeuroMoodDB || !globalThis.NeuroMoodAuth) &&
+      Date.now() - startTime < maxWait
+    ) {
+      await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+
+    if (!globalThis.NeuroMoodDB || !globalThis.NeuroMoodAuth) {
+      console.error('[NeuroMood] Failed to load modules');
+      alert('Error: Application modules failed to load');
+      return;
+    }
+
+    // Initialize database and auth
+    await globalThis.NeuroMoodDB.init();
+    await globalThis.NeuroMoodAuth.init();
+
+    // Check if already logged in
+    if (globalThis.NeuroMoodAuth.isAuthenticated()) {
+      window.location.href = 'dashboard.html';
+      return;
+    }
+
+    const form = document.getElementById('login-form');
+    const usernameInput = document.getElementById('username');
+    const passwordInput = document.getElementById('password');
+    const loginBtn = document.getElementById('login-btn');
+    const errorMsg = document.getElementById('error-message');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const togglePassword = document.querySelector('.toggle-password');
+
+    // Toggle password visibility
+    togglePassword?.addEventListener('click', () => {
+      const icon = togglePassword.querySelector('.material-symbols-outlined');
+      if (passwordInput.type === 'password') {
+        passwordInput.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        passwordInput.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    });
+
+    // Handle login
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = usernameInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!username || !password) {
+        errorMsg.textContent = 'Please fill in all fields';
+        errorMsg.classList.remove('hidden');
+        return;
+      }
+
+      // Disable button during submission
+      loginBtn.disabled = true;
+      btnText.textContent = 'Logging in...';
+      btnIcon.textContent = 'hourglass_empty';
+      errorMsg.classList.add('hidden');
+
+      try {
+        const result = await globalThis.NeuroMoodAuth.login(username, password);
+
+        if (result.success) {
+          console.log('[NeuroMood] Login successful');
+          setTimeout(() => {
+            window.location.href = 'dashboard.html';
+          }, 500);
+        } else {
+          errorMsg.textContent = result.message || 'Login failed';
+          errorMsg.classList.remove('hidden');
+          loginBtn.disabled = false;
+          btnText.textContent = 'Log In';
+          btnIcon.textContent = 'arrow_forward';
+        }
+      } catch (err) {
+        console.error('[NeuroMood] Login error:', err);
+        errorMsg.textContent = 'An error occurred. Please try again.';
+        errorMsg.classList.remove('hidden');
+        loginBtn.disabled = false;
+        btnText.textContent = 'Log In';
+        btnIcon.textContent = 'arrow_forward';
+      }
+    });
+  })();
+</script>
 </body></html>

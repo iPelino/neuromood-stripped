@@ -23,11 +23,20 @@
 
   const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
 
+  // Database and Auth
+  const MAX_CONTEXT_CHATS = 10; // Last 10 chats for AI context
+
   // ────────────────────────────────────────────────────
   // ❷  SYSTEM PROMPT — shapes the chatbot's personality
   // ────────────────────────────────────────────────────
   const SYSTEM_PROMPT = `
 You are NeuroBot, a warm and compassionate mental wellness companion inside the NeuroMood app.
+
+You have access to the user's recent chat history. Use this context to:
+- Remember previous conversations and emotional patterns
+- Provide more personalized and relevant responses
+- Track mood trends and celebrate progress
+- Build continuity in your support
 
 Your personality:
 - Empathetic, encouraging, and non-judgmental
@@ -127,21 +136,73 @@ Keep every response warm, brief, and actionable.
   }
 
   // ────────────────────────────────────────────────────
+  // ❻  LOAD CONTEXT FROM DATABASE
+  // ────────────────────────────────────────────────────
+  function loadContextChats() {
+    if (!globalThis.NeuroMoodAuth?.isAuthenticated() || !globalThis.NeuroMoodDB) {
+      return [];
+    }
+
+    const userId = globalThis.NeuroMoodAuth.getUserId();
+    if (!userId) return [];
+
+    try {
+      const chats = globalThis.NeuroMoodDB.getLastChats(userId, MAX_CONTEXT_CHATS);
+      console.log('[NeuroBot] Loaded', chats.length, 'context chats from database');
+      return chats;
+    } catch (err) {
+      console.error('[NeuroBot] Failed to load context chats:', err);
+      return [];
+    }
+  }
+
+  function buildContextFromChats(chats) {
+    if (chats.length === 0) return [];
+    // Convert stored chats to OpenAI format
+    return chats.map((chat) => ({
+      role: chat.role,
+      content: chat.message,
+    }));
+  }
+
+  // ────────────────────────────────────────────────────
   // ❻  PANEL TOGGLE
   // ────────────────────────────────────────────────────
   function openPanel() {
     const panel = document.getElementById('nm-panel');
     const fab = document.getElementById('nm-fab');
+
+    // Check authentication
+    if (!globalThis.NeuroMoodAuth?.isAuthenticated()) {
+      appendError(
+        'Please log in to use NeuroBot. Redirecting to login...'
+      );
+      setTimeout(() => {
+        window.location.href = 'sign-in.html';
+      }, 2000);
+      return;
+    }
+
     isOpen = true;
     panel.classList.add('nm-open');
     panel.setAttribute('aria-hidden', 'false');
     fab.style.display = 'none';
 
-    // Show greeting on first open
+    // Load previous chats from database
     const msgs = document.getElementById('nm-messages');
     if (msgs.children.length === 0) {
-      addDateDivider('Today');
-      appendMessage('ai', GREETING);
+      const contextChats = loadContextChats();
+      if (contextChats.length > 0) {
+        addDateDivider('Recent Chats');
+        contextChats.forEach((chat) => {
+          appendMessage(chat.role, chat.message);
+        });
+        // Rebuild conversation history from stored chats
+        conversationHistory = buildContextFromChats(contextChats);
+      } else {
+        addDateDivider('Today');
+        appendMessage('ai', GREETING);
+      }
     }
 
     setTimeout(() => document.getElementById('nm-input').focus(), 300);
@@ -231,12 +292,19 @@ Keep every response warm, brief, and actionable.
       );
     }
 
+    // Get user ID for database storage
+    const userId = globalThis.NeuroMoodAuth?.getUserId();
+
     // Add user turn to history (only on first attempt)
     if (!isRetry) {
       conversationHistory.push({
         role: 'user',
         content: userMessage,
       });
+      // Save to database
+      if (userId && globalThis.NeuroMoodDB) {
+        globalThis.NeuroMoodDB.saveChat(userId, 'user', userMessage);
+      }
     }
 
     // Build messages array: system prompt + conversation history
@@ -308,6 +376,11 @@ Keep every response warm, brief, and actionable.
       role: 'assistant',
       content: reply,
     });
+
+    // Save to database
+    if (userId && globalThis.NeuroMoodDB) {
+      globalThis.NeuroMoodDB.saveChat(userId, 'ai', reply);
+    }
 
     return reply.trim();
   }
@@ -397,7 +470,23 @@ Keep every response warm, brief, and actionable.
   // ────────────────────────────────────────────────────
   // ⓬  INIT
   // ────────────────────────────────────────────────────
-  function initChatbot() {
+  async function initChatbot() {
+    // Initialize database and auth
+    if (globalThis.NeuroMoodDB) {
+      const dbReady = await globalThis.NeuroMoodDB.init();
+      if (!dbReady) {
+        console.warn('[NeuroBot] Database initialization failed - running without persistence');
+      }
+    }
+
+    if (globalThis.NeuroMoodAuth) {
+      const authReady = await globalThis.NeuroMoodAuth.init();
+      if (!authReady) {
+        console.warn('[NeuroBot] Auth initialization failed');
+      }
+    }
+
+    // Build chatbot UI
     injectCSS();
     buildWidget();
     attachEvents();
