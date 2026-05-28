@@ -18,7 +18,7 @@
   // ────────────────────────────────────────────────────
   // ❶  CONFIGURATION — edit these values
   // ────────────────────────────────────────────────────
-  const GROQ_API_KEY = 'REDACTED_GROQ_API_KEY'; // ← paste your Groq key here (see README)
+  const GROQ_API_KEY = 'YOUR_GROQ_KEY_HERE'; // ← paste your Groq key here (see README)
   const GROQ_MODEL = 'llama-3.3-70b-versatile'; // free tier model
 
   const API_URL = 'https://api.groq.com/openai/v1/chat/completions';
